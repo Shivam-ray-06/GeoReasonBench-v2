@@ -1,17 +1,35 @@
-# GeoReasonBench
+# 📐 GeoReasonBench
 
-GeoReasonBench is a Python and C++ research-engineering project for evaluating geometric reasoning in multimodal language models. It generates synthetic geometry diagrams with symbolic ground truth, runs model benchmarks, classifies failure modes, and includes a lightweight Geometry-Aware Attention adapter prototype.
+GeoReasonBench is a comprehensive Python and C++ research-engineering project for evaluating geometric reasoning in multimodal language models. It generates synthetic geometry diagrams with symbolic ground truth, runs model benchmarks, classifies failure modes, and includes a lightweight Geometry-Aware Attention adapter prototype.
 
-The project is designed as an internship portfolio piece: it shows dataset engineering, geometric algorithms, benchmark design, C++ acceleration, ML systems thinking, and clear experiment reporting.
+---
 
-## Why It Is Interview-Relevant
+## 📑 Table of Contents
+1. [🌟 Key Features](#-key-features)
+2. [📁 Project Architecture](#-project-architecture)
+3. [🚀 Quick Start (Installation)](#-quick-start-installation)
+4. [⚡ Optional C++ Acceleration](#-optional-c-acceleration)
+5. [📊 Generating Datasets](#-generating-datasets)
+6. [📈 Running Benchmarks](#-running-benchmarks)
+7. [🧠 Geometry-Aware Attention Adapter](#-geometry-aware-attention-adapter)
+8. [🧪 Testing & CI](#-testing--ci)
+9. [🔮 Future Roadmap](#-future-roadmap)
+10. [📜 License](#-license)
 
-- **Apple angle:** geometry and spatial reasoning connect naturally to on-device multimodal intelligence, Core ML deployment, and correctness-focused ML systems.
-- **Google angle:** benchmark generation, model evaluation, scalable tooling, and failure taxonomy align with research and applied ML engineering roles.
-- **Systems signal:** the geometric kernels live in C++ and are exposed to Python through an optional pybind11 extension.
-- **Research signal:** every generated problem includes a diagram, structured metadata, symbolic answer, and step-by-step reasoning trace.
+---
 
-## Project Layout
+## 🌟 Key Features
+- **Benchmark Generation:** End-to-end dataset engineering and scalable tooling.
+- **Multimodal Evaluation:** Evaluate LLMs and VLMs on spatial and geometry reasoning tasks.
+- **Geometry-Aware Attention:** Prototype adapter for injecting primitive-level features into VLMs.
+- **C++ Kernels:** Optional C++ PyBind11 extensions for heavy geometric computations.
+- **Structured Traceability:** Every problem includes a diagram, metadata, answer, and a symbolic reasoning trace.
+
+---
+
+## 📁 Project Architecture
+
+The repository is modularized into distinct components:
 
 ```text
 GeoReasonBench/
@@ -28,82 +46,108 @@ GeoReasonBench/
 └── paper/                # starter research-report materials
 ```
 
-## Quick Start
+---
+
+## 🚀 Quick Start (Installation)
+
+Getting started is easy. You can run the basic generator with just Python and NumPy.
 
 ```bash
+# 1. Create a virtual environment
 python3 -m venv .venv
 source .venv/bin/activate
+
+# 2. Install the package in editable mode
 pip install -e ".[dev]"
+
+# 3. Generate a sample dataset
 python scripts/generate_dataset.py --n 25 --output-dir data/generated
+
+# 4. Run the benchmark (using oracle)
 python scripts/run_benchmark.py --dataset data/generated --model oracle --output results/oracle.json
+
+# 5. Analyze results
 python scripts/analyze_results.py --results results/oracle.json --output reports/oracle_report.md
-pytest
 ```
 
-The core generator only needs Python and numpy. SVG rendering uses the standard library, so the dataset can be generated before installing heavy plotting or ML packages.
+---
 
-## Optional C++ Acceleration
+## ⚡ Optional C++ Acceleration
+
+For massive datasets, geometric computations (distance, angle, polygon area) can be offloaded to C++.
 
 ```bash
+# Install with C++ dependencies
 pip install -e ".[cpp]"
 cd geometry_core_cpp
 pip install -e .
 cd ..
+
+# Verify it works
 python -c "from georeasonbench import cpp_bridge; print(cpp_bridge.using_cpp())"
 ```
 
-When the extension is built, distance, angle, line-intersection, and polygon-area kernels dispatch to C++ automatically. Without it, the Python fallback is used.
+---
 
-## Generate A Dataset
+## 📊 Generating Datasets
+
+Create synthetic geometry problems of varying difficulties.
 
 ```bash
 python scripts/generate_dataset.py --n 100 --difficulty mixed --categories all --output-dir data/generated
 ```
+**Outputs Generated:**
+- `dataset.jsonl`: Contains one problem per line.
+- `metadata.json`: Dataset configuration card.
+- `splits.json`: Train/Validation/Test split IDs.
+- `diagrams/*.svg`: Rendered vector diagrams for models.
 
-Outputs:
+---
 
-- `dataset.jsonl`: one problem per line
-- `metadata.json`: dataset card
-- `splits.json`: train/val/test IDs
-- `diagrams/*.svg`: rendered diagrams
+## 📈 Running Benchmarks
 
-## Run A Benchmark
+Evaluate baseline text models or powerful VLMs on your dataset.
 
 ```bash
 python scripts/run_benchmark.py --dataset data/generated --model text_baseline --output results/text_baseline.json
 ```
+**Supported Built-in Models:**
+- `oracle`: Ideal for pipeline validation, returning symbolic ground truths.
+- `text_baseline`: A weak prompt-only model.
+*(Adapter skeletons for GPT-4o, Gemini, and LLaVA are included and isolated from local tests.)*
 
-Available built-in models:
+---
 
-- `oracle`: returns symbolic ground truth, useful for validating the pipeline
-- `text_baseline`: weak prompt-only baseline
+## 🧠 Geometry-Aware Attention Adapter
 
-Optional adapter skeletons are included for GPT-4o, Gemini, and LLaVA. They are intentionally isolated so local tests do not require API keys, network access, or GPU memory.
-
-## Geometry-Aware Attention Adapter
-
-`georeasonbench/adapter/gaa_module.py` implements a dependency-light prototype of the proposed Geometry-Aware Attention idea. It turns primitive-level features into VLM-compatible tokens. This is not a full trained adapter yet; it is a clean architecture stub ready for a PyTorch implementation.
+The `georeasonbench/adapter/gaa_module.py` module contains a clean prototype architecture of the Geometry-Aware Attention mechanism. This transforms primitive features into tokens for VLMs.
 
 ```bash
+# Run the adapter training script stub
 python scripts/train_adapter.py
 ```
 
-## Test
+---
+
+## 🧪 Testing & CI
+
+Ensure the core pipeline is completely functional:
 
 ```bash
 pytest -q
 ```
+*Coverage includes math primitives, dataset creation, SVG rendering, and solver logic.*
 
-The tests cover primitive math, solver traces, dataset writing, SVG creation, and evaluator metrics.
+---
 
-## Next Research Milestones
+## 🔮 Future Roadmap
+1. **Advanced Rules:** Add cyclic quadrilaterals, tangents, and congruent triangles.
+2. **VLM Integration:** Run end-to-end evaluations on GPT-4o, Gemini, and LLaVA.
+3. **Hard Subset:** Construct a manually verified subset for robust benchmarking.
+4. **PyTorch GAA:** Migrate the numpy GAA prototype to a fully trainable PyTorch module using LoRA.
+5. **Apple Core ML:** Export the trained adapter for native on-device demonstrations.
 
-1. Add more composition rules: cyclic quadrilaterals, tangents, congruent triangles, auxiliary-line tasks.
-2. Run GPT-4o/Gemini/LLaVA on the generated test split.
-3. Build a manually reviewed hard subset for stronger credibility.
-4. Replace the numpy GAA prototype with a PyTorch module and LoRA training loop.
-5. Export the trained adapter through Core ML for an Apple-specific demo.
+---
 
-## License
-
-MIT.
+## 📜 License
+This project is licensed under the MIT License.
