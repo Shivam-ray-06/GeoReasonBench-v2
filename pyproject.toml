@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "georeasonbench"
+version = "0.1.0"
+description = "Synthetic geometry reasoning benchmark for multimodal language models"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Kriss"}]
+dependencies = [
+  "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+cpp = ["pybind11>=2.12"]
+dev = ["pytest>=8"]
+demo = ["gradio>=4"]
+ml = [
+  "openai>=1.0",
+  "google-generativeai>=0.7",
+  "torch",
+  "transformers",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["georeasonbench*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

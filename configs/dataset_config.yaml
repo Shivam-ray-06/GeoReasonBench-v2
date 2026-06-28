@@ -1,0 +1,13 @@
+name: georeasonbench-v0
+seed: 7
+problem_count: 1000
+difficulty: mixed
+categories:
+  - angle_computation
+  - length_distance
+  - spatial_relationships
+  - area_perimeter
+  - multi_step_reasoning
+render:
+  format: svg
+  style: clean

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+<rect width="100%" height="100%" fill="#fbfcfe"/>
+<style>text{font-family:Inter,Arial,sans-serif;font-size:16px;fill:#16202a}.label{font-weight:650}.measure{font-size:14px;fill:#28536b}</style>
+<line x1="52.00" y1="127.20" x2="578.40" y2="127.20" stroke="#263238" stroke-width="3"/>
+<circle cx="52.00" cy="127.20" r="4" fill="#111827"/>
+<text class="label" x="60.00" y="119.20">P</text>
+<circle cx="578.40" cy="127.20" r="4" fill="#111827"/>
+<text class="label" x="586.40" y="119.20">Q</text>
+<line x1="52.00" y1="352.80" x2="578.40" y2="352.80" stroke="#263238" stroke-width="3"/>
+<circle cx="52.00" cy="352.80" r="4" fill="#111827"/>
+<text class="label" x="60.00" y="344.80">R</text>
+<circle cx="578.40" cy="352.80" r="4" fill="#111827"/>
+<text class="label" x="586.40" y="344.80">S</text>
+<line x1="164.80" y1="428.00" x2="428.00" y2="52.00" stroke="#263238" stroke-width="3"/>
+<circle cx="164.80" cy="428.00" r="4" fill="#111827"/>
+<text class="label" x="172.80" y="420.00">T</text>
+<circle cx="428.00" cy="52.00" r="4" fill="#111827"/>
+<text class="label" x="436.00" y="44.00">U</text>
+<text class="measure" x="430" y="162">x</text>
+<text class="measure" x="350" y="335">y=?</text>
+</svg>

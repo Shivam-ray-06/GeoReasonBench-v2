@@ -1,0 +1,11 @@
+dataset: data/generated/dataset.jsonl
+models:
+  - oracle
+  - text_baseline
+prompting:
+  mode: zero_shot
+  require_final_answer_first: true
+metrics:
+  absolute_tolerance: 0.05
+  relative_tolerance: 0.01
+output: results/benchmark.json

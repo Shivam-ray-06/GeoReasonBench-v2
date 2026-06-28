@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+<rect width="100%" height="100%" fill="#fbfcfe"/>
+<style>text{font-family:Inter,Arial,sans-serif;font-size:16px;fill:#16202a}.label{font-weight:650}.measure{font-size:14px;fill:#28536b}</style>
+<polygon points="52.00,428.00 588.00,428.00 396.90,138.59" fill="#fff7e6" stroke="#1d3557" stroke-width="3"/>
+<circle cx="52.00" cy="428.00" r="4" fill="#111827"/>
+<text class="label" x="60.00" y="420.00">A</text>
+<circle cx="588.00" cy="428.00" r="4" fill="#111827"/>
+<text class="label" x="596.00" y="420.00">B</text>
+<circle cx="396.90" cy="138.59" r="4" fill="#111827"/>
+<text class="label" x="404.90" y="130.59">C</text>
+<text class="measure" x="92.74" y="397.98">A=40 deg</text>
+<text class="measure" x="507.60" y="397.98">B=45 deg</text>
+<text class="measure" x="271.76" y="213.60">C=?</text>
+</svg>

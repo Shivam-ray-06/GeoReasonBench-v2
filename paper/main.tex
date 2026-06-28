@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\title{GeoReasonBench: A Synthetic Benchmark for Geometry Reasoning in Multimodal Language Models}
+\author{Kriss}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We introduce GeoReasonBench, a neuro-symbolic benchmark generator for evaluating geometric reasoning in multimodal language models. The system composes synthetic diagrams, solves them symbolically, renders SVG figures, and records step-level solution traces for model evaluation.
+\end{abstract}
+
+\section{Introduction}
+Current multimodal language models can recognize visual content, but geometry requires precise spatial grounding, theorem selection, and multi-step symbolic reasoning. GeoReasonBench targets these failure modes with controllable synthetic data.
+
+\section{Method}
+The generator defines geometric primitives, composes valid scenes from rule templates, solves each scene symbolically, and renders diagrams. A C++ kernel accelerates core geometry operations when available.
+
+\section{Evaluation}
+The benchmark reports exact/numeric accuracy, category-wise accuracy, difficulty curves, and a failure taxonomy covering visual grounding, theorem selection, computation, reasoning-chain breaks, hallucinated constraints, and auxiliary-construction failures.
+
+\section{Adapter Prototype}
+We propose a lightweight Geometry-Aware Attention adapter that converts detected geometric primitives and pairwise relationships into additional VLM tokens.
+
+\section{Conclusion}
+GeoReasonBench is intended as a reproducible research artifact and an engineering portfolio project for multimodal AI systems.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

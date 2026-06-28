@@ -1,0 +1,22 @@
+{
+  "categories": [
+    "angle_computation",
+    "area_perimeter",
+    "length_distance",
+    "multi_step_reasoning",
+    "spatial_relationships"
+  ],
+  "cpp_accelerated": false,
+  "diagram_format": "svg",
+  "difficulty_tiers": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "license": "MIT",
+  "name": "GeoReasonBench",
+  "problem_count": 25,
+  "version": "0.1.0"
+}

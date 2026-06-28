@@ -1,0 +1,12 @@
+adapter:
+  visual_dim: 768
+  geometry_token_dim: 128
+  max_primitives: 32
+training:
+  epochs: 3
+  batch_size: 16
+  learning_rate: 0.0002
+  base_model: frozen-vlm-placeholder
+export:
+  coreml: true
+  output_dir: artifacts/coreml

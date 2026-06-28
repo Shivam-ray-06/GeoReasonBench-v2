@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+<rect width="100%" height="100%" fill="#fbfcfe"/>
+<style>text{font-family:Inter,Arial,sans-serif;font-size:16px;fill:#16202a}.label{font-weight:650}.measure{font-size:14px;fill:#28536b}</style>
+<circle cx="240.00" cy="240.00" r="188.00" fill="#eef7f2" stroke="#1b4332" stroke-width="3"/>
+<circle cx="240.00" cy="240.00" r="4" fill="#111827"/>
+<text class="label" x="248.00" y="232.00">O</text>
+<line x1="240.00" y1="240.00" x2="428.00" y2="240.00" stroke="#263238" stroke-width="3" stroke-dasharray="8 8"/>
+<circle cx="240.00" cy="240.00" r="4" fill="#111827"/>
+<text class="label" x="248.00" y="232.00">O</text>
+<circle cx="428.00" cy="240.00" r="4" fill="#111827"/>
+<text class="label" x="436.00" y="232.00">A</text>
+<text class="measure" x="24" y="32">OA: r=3</text>
+</svg>
