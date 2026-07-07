@@ -17,7 +17,7 @@ from georeasonbench import DatasetGenerator
 
 
 def generate_preview(seed: int = 7) -> tuple[str, str]:
-    problem = DatasetGenerator(seed=seed).generate(n=1, output_dir="data/demo", render=True)[0]
+    problem = DatasetGenerator(seed=seed).generate(n=1, output_dir="data/dempipo", render=True)[0]
     trace = "\n".join(problem.solution.steps)
     return problem.question, f"Answer: {problem.answer}\n\n{trace}"
 
