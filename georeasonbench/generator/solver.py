@@ -27,6 +27,12 @@ class GeometrySolver:
             return self._circle_area(scene)
         if template == "polygon_area":
             return self._polygon_area(scene)
+        if template == "cyclic_quadrilateral":
+            return self._cyclic_quadrilateral(scene)
+        if template == "tangent_length":
+            return self._tangent_length(scene)
+        if template == "congruent_triangles":
+            return self._congruent_triangles(scene)
         raise ValueError(f"Unsupported scene template: {template!r}")
 
     def _triangle_missing_angle(self, scene: Scene) -> SolutionTrace:
@@ -96,5 +102,48 @@ class GeometrySolver:
                 "The shaded quadrilateral is a trapezoid.",
                 "Use area = (base1 + base2) * height / 2.",
                 f"Area = ({base_a:g} + {base_b:g}) * {height:g} / 2 = {area:.2f}.",
+            ],
+        )
+
+    def _cyclic_quadrilateral(self, scene_id: Scene) -> SolutionTrace:
+        known = float(scene_id.annotations["known_angle"])
+        known_label = scene_id.annotations["known_angle_label"]
+        target = scene_id.annotations["target_angle_label"]
+        ans = 180.0 - known
+        return SolutionTrace(
+            answer=f"{ans:.1f} degrees",
+            numeric_answer=round(ans, 4),
+            steps=[
+                "The quadrilateral is inscribed in a circle, so it is a cyclic quadrilateral.",
+                "Opposite angles of a cyclic quadrilateral sum to 180 degrees.",
+                f"Angle {target} = 180 - {known_label} = 180 - {known:g} = {ans:.1f} degrees.",
+            ],
+        )
+
+    def _tangent_length(self, scene_id: Scene) -> SolutionTrace:
+        radius = float(scene_id.annotations["radius"])
+        pt = float(scene_id.annotations["pt_length"])
+        op = math.sqrt(radius**2 + pt**2)
+        return SolutionTrace(
+            answer=f"{op:.2f}",
+            numeric_answer=round(op, 4),
+            steps=[
+                "The line PT is tangent to the circle at T, so the radius OT is perpendicular to PT.",
+                "Triangle OTP is a right triangle with legs OT and PT.",
+                "Apply the Pythagorean theorem: OP^2 = OT^2 + PT^2.",
+                f"OP = sqrt({radius:g}^2 + {pt:g}^2) = {op:.2f}.",
+            ],
+        )
+
+    def _congruent_triangles(self, scene_id: Scene) -> SolutionTrace:
+        side = float(scene_id.annotations["side_AB"])
+        target = scene_id.annotations["target_side_label"]
+        return SolutionTrace(
+            answer=f"{side:g}",
+            numeric_answer=round(side, 4),
+            steps=[
+                "The two triangles are congruent by SAS.",
+                f"Therefore, the corresponding side {target} is equal to AB.",
+                f"{target} = {side:g}.",
             ],
         )

@@ -23,6 +23,10 @@ ml = [
   "google-generativeai>=0.7",
   "torch",
   "transformers",
+  "peft",
+  "coremltools",
+  "accelerate",
+  "Pillow",
 ]
 
 [tool.setuptools.packages.find]

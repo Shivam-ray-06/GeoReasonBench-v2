@@ -30,6 +30,9 @@ class SceneComposer:
             CompositionRule("parallel_transversal", "spatial_relationships", 2, self._parallel_transversal),
             CompositionRule("circle_area", "area_perimeter", 1, self._circle_area),
             CompositionRule("polygon_area", "multi_step_reasoning", 3, self._polygon_area),
+            CompositionRule("cyclic_quadrilateral", "advanced_rules", 4, self._cyclic_quadrilateral),
+            CompositionRule("tangent_length", "advanced_rules", 4, self._tangent_length),
+            CompositionRule("congruent_triangles", "advanced_rules", 3, self._congruent_triangles),
         ]
 
     def compose(self, scene_id: str, difficulty: int = 1, category: str | None = None) -> Scene:
@@ -153,4 +156,87 @@ class SceneComposer:
                 "height": height,
                 "side_labels": {"AB": f"{base_a:g}", "CD": f"{base_b:g}", "h": f"{height:g}"},
             },
+        )
+
+    def _cyclic_quadrilateral(self, scene_id: str, difficulty: int) -> Scene:
+        angle_a = self.random.choice([60, 70, 80, 90, 100, 110, 120])
+        circle = Circle("c", Point("O", 0.0, 0.0), 3.0)
+        a = Point("A", 3.0 * math.cos(math.radians(200)), 3.0 * math.sin(math.radians(200)))
+        b = Point("B", 3.0 * math.cos(math.radians(340)), 3.0 * math.sin(math.radians(340)))
+        c = Point("C", 3.0 * math.cos(math.radians(40)), 3.0 * math.sin(math.radians(40)))
+        d = Point("D", 3.0 * math.cos(math.radians(130)), 3.0 * math.sin(math.radians(130)))
+        quad = Polygon("ABCD", [a, b, c, d])
+
+        return Scene(
+            scene_id=scene_id,
+            primitives=[circle, quad],
+            relationships=[Relationship("cyclic", ["c", "ABCD"])],
+            annotations={
+                "template": "cyclic_quadrilateral",
+                "category": "advanced_rules",
+                "difficulty": difficulty,
+                "known_angle": angle_a,
+                "known_angle_label": "A",
+                "target_angle_label": "C",
+                "angle_labels": {"A": angle_a, "C": "?"},
+            }
+        )
+
+    def _tangent_length(self, scene_id: str, difficulty: int) -> Scene:
+        radius = self.random.choice([3, 5, 8])
+        pt_length = self.random.choice([4, 12, 15])
+        op_length = math.sqrt(radius**2 + pt_length**2)
+        
+        o = Point("O", 0.0, 0.0)
+        t = Point("T", float(radius), 0.0)
+        p = Point("P", float(radius), float(pt_length))
+        
+        circle = Circle("c", o, float(radius))
+        tangent_segment = Line("PT", p, t)
+        radius_segment = Line("OT", o, t, kind="dashed")
+        op_segment = Line("OP", o, p, kind="dashed")
+        
+        return Scene(
+            scene_id=scene_id,
+            primitives=[circle, tangent_segment, radius_segment, op_segment],
+            relationships=[Relationship("tangent", ["PT", "c"])],
+            annotations={
+                "template": "tangent_length",
+                "category": "advanced_rules",
+                "difficulty": difficulty,
+                "radius": radius,
+                "pt_length": pt_length,
+                "op_length": op_length,
+                "side_labels": {"OT": f"{radius:g}", "PT": f"{pt_length:g}", "OP": "?"},
+            }
+        )
+
+    def _congruent_triangles(self, scene_id: str, difficulty: int) -> Scene:
+        side1 = self.random.choice([4.0, 5.0, 6.0])
+        side2 = self.random.choice([3.0, 4.0, 7.0])
+        angle = self.random.choice([40, 50, 60])
+        
+        a1 = Point("A", 0.0, 0.0)
+        b1 = Point("B", side1, 0.0)
+        c1 = Point("C", side2 * math.cos(math.radians(angle)), side2 * math.sin(math.radians(angle)))
+        t1 = Triangle("ABC", a1, b1, c1)
+        
+        a2 = Point("D", 8.0, 0.0)
+        b2 = Point("E", 8.0 + side1, 0.0)
+        c2 = Point("F", 8.0 + side2 * math.cos(math.radians(angle)), side2 * math.sin(math.radians(angle)))
+        t2 = Triangle("DEF", a2, b2, c2)
+        
+        return Scene(
+            scene_id=scene_id,
+            primitives=[t1, t2],
+            relationships=[Relationship("congruent", ["ABC", "DEF"])],
+            annotations={
+                "template": "congruent_triangles",
+                "category": "advanced_rules",
+                "difficulty": difficulty,
+                "side_AB": side1,
+                "side_DE": side1,
+                "side_labels": {"AB": f"{side1:g}", "AC": f"{side2:g}", "DE": "?", "DF": f"{side2:g}"},
+                "target_side_label": "DE"
+            }
         )
